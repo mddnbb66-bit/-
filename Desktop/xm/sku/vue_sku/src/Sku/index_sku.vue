@@ -12,6 +12,17 @@ const getGoods = async () => {
   goods.value = res.data.result
 }
 onMounted(() => getGoods())
+//切换选中状态
+function changeStata(item,val){
+  //点击取消
+  if(val.selected){
+    val.selected = false
+  }else {
+    //没有字段先加
+    item.values.forEach((val)=>val.selected = false)
+    val.selected = true
+  }
+}
 </script>
 
 <template>
@@ -21,9 +32,9 @@ onMounted(() => getGoods())
       <dd>
         <template v-for="val in item.values" :key="val.name">
           <!-- 图片类型规格 -->
-          <img v-if="val.picture" :src="val.picture" :title="val.name" />
+          <img v-if="val.picture"   :class="{selected:val.selected===true}"     @click="changeStata(item,val)"       :src="val.picture" :title="val.name" />
           <!-- 文字类型规格 -->
-          <span v-else>{{ val.name }}</span>
+          <span v-else :class="{selected:val.selected===true}"      @click="changeStata(item,val)">{{ val.name }}</span>
         </template>
       </dd>
     </dl>
